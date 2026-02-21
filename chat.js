@@ -1,12 +1,12 @@
-varsocket = io();
-varmessages = document.getElementById('messages'); varform = document.getElementById('form');
-varinput = document.getElementById('input'); form.addEventListener('submit', function (e) {
+const socket = io();
+const messages = document.getElementById('messages'); const form = document.getElementById('form');
+const input = document.getElementById('input'); form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (input.value) {
+    if (input.value)
         socket.emit('chatmessage', input.value);
-        input.value = '';
-    }
-});
+    input.value = '';
+}
+);
 socket.on('chatmessage', function (msg) {
     varitem = document.createElement('li');
     item.textContent = msg;
